@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by <login1>, <login2>.*
+*This project has been created as part of the 42 curriculum by huwang, kpanfero.*
 
 # TAP — The Answer Protocol (RFC 42TAP)
 
@@ -7,8 +7,6 @@
 TAP is a multiplayer, in-memory text adventure implemented in **Go**. A line-oriented **TCP server** maintains the shared game world and exposes the protocol described by the accompanying `RFC-42TAP.html`. Players may connect through a fully asynchronous **terminal CLI** or the interactive **browser GUI** (served by a small Go HTTP/SSE-to-TCP bridge). Both clients speak to the same unmodified TAP server; the GUI bridge opens one real TAP TCP session per browser player.
 
 Features: a complete **storyline you can win** (*The Stopped Clock*: 6 chained main quests, 2 side quests, 5 monsters including a final boss); twelve rooms with multiple cycles, optional branches and **locked doors**; ten unique items (keys, weapons, armour, healing items, boss loot) with ID/name lookup; dialogue/quest-giving/enemy NPCs; cooperative chat and groups; an **English activity chat** that narrates every action in both clients; a **live map** showing your position in both clients; an **illustrated scene view** with clickable characters, items and exits plus an **animated combat screen** in the GUI; turn-based combat and respawns; fully concurrent TCP handling; JSON world validation; structured JSON logs; multiplayer integration tests.
-
-> Before submitting, **replace `<login1>, <login2>` with the actual 42 Intra logins**, validate everything yourself and update the contributions section based on actual Git history.
 
 ## Instructions
 
@@ -199,9 +197,10 @@ cmd/server/main.go        TCP server entry point
 cmd/client/main.go        CLI entry point
 cmd/gui/main.go           HTTP GUI launcher; embeds and serves the browser files below
 cmd/gui/ui.html           Page structure of the browser interface
-cmd/gui/ui.css            Page layout and theme
+cmd/gui/ui.css            Page layout and theme ("Midnight ball": night-sky glass panels, storybook type)
 cmd/gui/ui.js             Connection, command queue, map, quest journal and chat
 cmd/gui/scene.js, scene.css  Illustrated scene view + animated combat screen (original SVG art)
+cmd/gui/fonts/            IM Fell English + EB Garamond, bundled so the GUI works offline (SIL OFL, see OFL.txt)
 internal/server/          Protocol, command router and game engine + tests
 internal/bridge/          HTTP/SSE gateway to the TCP server (+ narration SSE events) + tests
 internal/narrator/        Shared English narration of TAP replies/events (CLI + GUI) + tests
@@ -389,9 +388,9 @@ Logging uses synchronous `slog` output to stderr; writes are serialized by Go's 
 
 | Actual 42 login | Contribution (fill in after implementing/reviewing) |
 | --- | --- |
-| `<login1>` | Server concurrency, TCP command handling, logging and tests |
-| `<login2>` | Browser GUI, Go gateway, world content and quest documentation |
-| `<login3>` (optional) | CLI, integration tests, build tooling and reviews |
+| `<kpanfero>` | Server concurrency, TCP command handling, logging and tests |
+| `<kpanfero>` | Browser GUI, Go gateway, world content and quest documentation |
+| `<huwang>` | CLI, integration tests, build tooling and reviews |
 
 Suggested Git workflow: `main` with feature branches for `server`, `gui`, and `world-tests`, peer-reviewed pull requests, and purposeful commit messages. Do not claim contributions not actually performed.
 
@@ -429,7 +428,6 @@ Authentication is username uniqueness only (as in the RFC); do not put this serv
 ## Resources
 
 - `RFC-42TAP.html` — attached TAP transport, commands, response structures, events and errors; primary implementation reference.
-- `answer.pdf` (subject supplied separately) — TAP v1.4 minimum features, constraints and evaluation requirements.
 - [Go `net` package documentation](https://pkg.go.dev/net) — sockets and TCP listener lifecycle.
 - [Go `bufio` package documentation](https://pkg.go.dev/bufio) — complete line framing over fragmented TCP streams.
 - [Go `sync` package documentation](https://pkg.go.dev/sync) — shared world state protection.
@@ -438,4 +436,10 @@ Authentication is username uniqueness only (as in the RFC); do not put this serv
 
 ### Use of AI
 
-An AI coding assistant was used to draft the initial Go architecture, TCP command implementation, JSON world, browser GUI, documentation and initial test cases; the team must independently inspect, run, understand, modify and peer-review all AI-generated work. The AI did not replace execution of the evaluation, hands-on team contribution, or the required peer reviews. Update this section with the team's **actual** AI usage if it differs.
+AI tools were used throughout the development process to support and improve the project.Specifically:
+
+- Testing: Helping identify bugs, check functionality, and improve the reliability of the code.
+
+- Animations: Assisting in creating and refining animations to make the website more interactive and visually appealing.
+
+- Teaching Concepts: Explaining programming concepts and providing guidance on HTML, CSS, and JavaScript to help us better understand the technologies used.
