@@ -1,0 +1,68 @@
+"""
+
+def trie_autocomplete(words, prefix):
+    root = {}
+
+    for word in words:
+        node = root
+        for c in word:
+            if c not in node:
+                node[c] = {}
+            node = node[c]
+        node[None] = word
+
+    node = root
+    for c in prefix:
+        if c not in node:
+            return []
+        node = node[c]
+
+    result = []
+
+    def dfs(node):
+        if None in node:
+            result.append(node[None])
+        for c in node:
+            if c is not None:
+                dfs(node[c])
+
+    dfs(node)
+    return sorted(result)
+    """
+
+def trie_autocomplete(words: list[str], prefix: str) -> list[str]:
+    result = []
+    root = {}
+    for word in words:
+        node = root
+        for c in word:
+            if c not in node:
+                node[c] = {}
+            c = node[c]
+        node[None] = word
+
+    node = root
+    for c in prefix:
+        if c not in node:
+            return []
+        node = node[c]
+    
+    def dsf(node):
+        
+        if None in node:
+            result.append(node[None])
+        for c in node:
+            if c is not None:
+                dsf(node[c])
+
+    dsf(node)
+    return result  
+
+print(trie_autocomplete(["apple", "app", "apricot", "banana"], "app"))  # Expected: ["app", "apple"]
+print(trie_autocomplete(["apple", "app", "apricot", "banana"], "ban"))  # Expected: ["banana"]
+print(trie_autocomplete(["hello", "world", "help", "heap"], "he"))  # Expected: ["heap", "hello", "help"]
+print(trie_autocomplete(["test"], "xyz"))  # Expected: []
+print(trie_autocomplete(["cat", "car", "card", "care"], "car"))  # Expected: ["car", "card", "care"]
+print(trie_autocomplete([], "test"))  # Expected: []
+print(trie_autocomplete(["a", "ab", "abc"], ""))  # Expected: ["a", "ab", "abc"]
+    
