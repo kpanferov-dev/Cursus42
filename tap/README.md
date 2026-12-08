@@ -388,9 +388,9 @@ Logging uses synchronous `slog` output to stderr; writes are serialized by Go's 
 
 | Actual 42 login | Contribution (fill in after implementing/reviewing) |
 | --- | --- |
-| `<login1>` | Server concurrency, TCP command handling, logging and tests |
-| `<login2>` | Browser GUI, Go gateway, world content and quest documentation |
-| `<login3>` (optional) | CLI, integration tests, build tooling and reviews |
+| `<kpanfero>` | Server concurrency, TCP command handling, logging and tests |
+| `<kpanfero>` | Browser GUI, Go gateway, world content and quest documentation |
+| `<huwang>` | CLI, integration tests, build tooling and reviews |
 
 Suggested Git workflow: `main` with feature branches for `server`, `gui`, and `world-tests`, peer-reviewed pull requests, and purposeful commit messages. Do not claim contributions not actually performed.
 
@@ -428,7 +428,6 @@ Authentication is username uniqueness only (as in the RFC); do not put this serv
 ## Resources
 
 - `RFC-42TAP.html` — attached TAP transport, commands, response structures, events and errors; primary implementation reference.
-- `answer.pdf` (subject supplied separately) — TAP v1.4 minimum features, constraints and evaluation requirements.
 - [Go `net` package documentation](https://pkg.go.dev/net) — sockets and TCP listener lifecycle.
 - [Go `bufio` package documentation](https://pkg.go.dev/bufio) — complete line framing over fragmented TCP streams.
 - [Go `sync` package documentation](https://pkg.go.dev/sync) — shared world state protection.
@@ -437,4 +436,10 @@ Authentication is username uniqueness only (as in the RFC); do not put this serv
 
 ### Use of AI
 
-Animations
+AI tools were used throughout the development process to support and improve the project.Specifically:
+
+- Testing: Helping identify bugs, check functionality, and improve the reliability of the code.
+
+- Animations: Assisting in creating and refining animations to make the website more interactive and visually appealing.
+
+- Teaching Concepts: Explaining programming concepts and providing guidance on HTML, CSS, and JavaScript to help us better understand the technologies used.
